@@ -5,14 +5,24 @@ Static website (plain HTML/CSS/JS, no build step) for Satguru Interiors & Decor 
 ## Structure
 
 ```
-index.html        # the whole site (Home, About, Services, Contact)
+index.html        # Home            -> /
+about/index.html  # About           -> /about/
+services/index.html  # Services     -> /services/
+contact/index.html   # Contact      -> /contact/
 images/           # photos used by the site
+sitemap.xml       # list of pages for Google
+robots.txt        # tells Google it may crawl, and where the sitemap is
+favicon.svg
 netlify.toml      # Netlify settings
 vercel.json       # Vercel settings
 robots.txt
 ```
 
-The four pages live inside `index.html` and switch using `#home`, `#about`, `#services`, `#contact`, so no server rules are needed on any host.
+Each page is its own real web address, which is what Google needs to list them separately.
+
+## Open it on your computer
+
+Right-click the zip → **Extract All** first (opening `index.html` from inside the zip will NOT work), then double-click `index.html` in the extracted folder. The menu links and images work offline because all paths are relative.
 
 ## Upload to GitHub
 
@@ -52,8 +62,22 @@ If your Hostinger plan has no Git option, upload `index.html` and `images/` into
 
 ## Editing
 
-Change text directly in `index.html` (search for the wording you want), commit, and the hosts redeploy. Replace any photo by uploading a new file with the same name into `images/`.
+Change text directly in the page file (`index.html`, `about/index.html`, …). The header and footer repeat in all four files, so change them in each (search for the wording you want), commit, and the hosts redeploy. Replace any photo by uploading a new file with the same name into `images/`.
 
 ## Contact details used on the site
 
 Phone / WhatsApp: +91 98234 43913 · Damodar Nagar, Pathardi Phata, Nashik, Maharashtra 422010
+
+
+## Getting found on Google
+
+If you change the website address (for example to a custom domain), replace `https://satguruinterior.vercel.app` in `sitemap.xml`, `robots.txt` and the `canonical` / `og:` tags in the four HTML files.
+
+1. Open https://search.google.com/search-console and sign in with a Google account.
+2. **Add property → URL prefix** → enter `https://satguruinterior.vercel.app/`.
+3. Verify with the **HTML tag** method: copy the `<meta name="google-site-verification" ...>` line and paste it into the `<head>` of `index.html` where the comment says so. Commit, wait for the redeploy, then click **Verify**.
+4. **Sitemaps** → enter `sitemap.xml` → Submit.
+5. **URL inspection** → paste each of the four page addresses → **Request indexing**.
+6. Indexing usually takes a few days to a few weeks. Check with a Google search for `site:satguruinterior.vercel.app`.
+
+In Vercel, also check **Settings → Deployment Protection** is not blocking the production site.
